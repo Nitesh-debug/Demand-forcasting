@@ -1,7 +1,10 @@
 from pathlib import Path
+import pytest
 import pandas as pd
 def test_raw_files_exist():
     root=Path(__file__).parents[1]/'data/raw'
+    if not root.exists():
+        pytest.skip('Raw M5 data is intentionally excluded from GitHub; provide data/raw locally to run the full pipeline.')
     assert all((root/x).exists() for x in ['calendar.csv','sales_train_evaluation.csv','sell_prices.csv'])
 def test_metrics_schema():
     p=Path(__file__).parents[1]/'reports/metrics.csv'
