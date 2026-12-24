@@ -1,0 +1,4 @@
+-- Run after exporting data/processed/ca1_foods_features.parquet in DuckDB.
+-- SELECT item_id, SUM(sales) AS units FROM read_parquet('data/processed/ca1_foods_features.parquet') GROUP BY 1 ORDER BY 2 DESC;
+-- SELECT date, AVG(sales) AS avg_units FROM read_parquet('data/processed/ca1_foods_features.parquet') GROUP BY 1 ORDER BY 1;
+-- SELECT item_id, AVG(sales) AS mean_daily_units FROM read_parquet('data/processed/ca1_foods_features.parquet') GROUP BY 1;

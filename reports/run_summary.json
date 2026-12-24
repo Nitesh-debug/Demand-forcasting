@@ -1,0 +1,14 @@
+{
+  "rows": 2708745,
+  "items": 1437,
+  "test_rows": 40236,
+  "models": [
+    "seasonal_naive",
+    "moving_average",
+    "ridge",
+    "lightgbm_mae",
+    "lightgbm_tweedie"
+  ],
+  "rolling_folds": 3,
+  "inventory_policy": "order-up-to with 7-day lead time and 95% service level"
+}
