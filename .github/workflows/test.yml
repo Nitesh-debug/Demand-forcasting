@@ -8,5 +8,5 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       # CI smoke tests do not need the full ML/MLflow stack or raw M5 files.
-      - run: pip install pandas numpy scikit-learn joblib fastapi pydantic pytest pyarrow
+      - run: pip install pandas numpy joblib fastapi pydantic pytest
       - run: pytest -q
