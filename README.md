@@ -27,6 +27,18 @@ LightGBM MAE minimizes absolute error, while LightGBM Tweedie is the balanced bu
 
 ## Windows setup and run
 
+### Data setup
+
+Raw M5 files size/licensing reasons ki wajah se GitHub repository mein included nahi hain. Kaggle se M5 data download karke ye exact files yahan place karein:
+
+```text
+data/raw/calendar.csv
+data/raw/sales_train_evaluation.csv
+data/raw/sell_prices.csv
+```
+
+Raw data ko edit ya commit na karein. Pipeline `CA_1` store aur `FOODS` category ko automatically select karti hai.
+
 ```powershell
 cd "D:\RETAIL-DEMAND-FORECASTING- AND-INVENTORY-PLANNING"
 python -m pip install -r requirements.txt
