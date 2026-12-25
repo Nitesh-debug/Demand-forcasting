@@ -10,9 +10,11 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'output/pdf'; OUT.mkdir(parents=True,exist_ok=True)
 metrics=pd.read_csv(ROOT/'reports/metrics.csv')
 styles=getSampleStyleSheet()
-styles.add(ParagraphStyle(name='TitleCenter',parent=styles['Title'],alignment=TA_CENTER,textColor=colors.HexColor('#123B5D'),spaceAfter=18))
-styles.add(ParagraphStyle(name='H',parent=styles['Heading2'],textColor=colors.HexColor('#123B5D'),spaceBefore=12))
-styles.add(ParagraphStyle(name='Body2',parent=styles['BodyText'],leading=14,spaceAfter=7))
+styles['Title'].fontSize=24
+styles['Heading2'].fontSize=17
+styles.add(ParagraphStyle(name='TitleCenter',parent=styles['Title'],alignment=TA_CENTER,textColor=colors.HexColor('#123B5D'),spaceAfter=24))
+styles.add(ParagraphStyle(name='H',parent=styles['Heading2'],textColor=colors.HexColor('#123B5D'),spaceBefore=18,spaceAfter=8))
+styles.add(ParagraphStyle(name='Body2',parent=styles['BodyText'],fontSize=11,leading=17,spaceAfter=10))
 def footer(canvas,doc):
     canvas.saveState(); canvas.setFont('Helvetica',8); canvas.setFillColor(colors.grey)
     canvas.drawString(40,25,'Retail Demand Forecasting | Hinglish Interview Handbook')
